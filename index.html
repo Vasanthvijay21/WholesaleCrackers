@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sivakasi Crackers — Wholesale Fireworks Direct from Sivakasi</title>
+  <meta name="description" content="Buy genuine Sivakasi crackers at wholesale prices. Direct from manufacturers. Bulk orders accepted. Sparklers, Rockets, Atom Bombs, Gift Boxes and more." />
+  <meta name="keywords" content="Sivakasi crackers, wholesale fireworks, sparklers, rockets, atom bombs, Diwali crackers" />
+  <meta property="og:title" content="Sivakasi Crackers — Wholesale Fireworks" />
+  <meta property="og:description" content="Direct from Sivakasi manufacturers. Wholesale pricing. Minimum order ₹10,000." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Favicon emoji fallback -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-logo" data-page="home" role="button" tabindex="0">
+    <span class="logo-spark">✦</span>
+    Sivakasi <span>Crackers</span>
+  </div>
+
+  <div class="nav-search">
+    <span class="nav-search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search sparklers, rockets…" autocomplete="off" />
+  </div>
+
+  <div class="nav-links">
+    <button class="nav-link" data-page="home">Home</button>
+    <button class="nav-link" data-page="products">Products</button>
+    <button class="nav-link nav-cart" data-page="cart">
+      🛒 Cart
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Toast Notification -->
+<div id="toast"></div>
+
+<!-- Floating Cart Button -->
+<button id="fab-cart" data-page="cart">
+  <span class="fab-icon">🛒</span>
+  <span>View Cart —</span>
+  <strong id="fab-total">₹0</strong>
+</button>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">✦ Direct from Sivakasi Manufacturers</div>
+
+      <h1 class="hero-title">
+        Premium <span class="accent">Fireworks</span><br/>
+        at Wholesale Prices
+      </h1>
+
+      <p class="hero-sub">
+        The finest crackers from Sivakasi, Tamil Nadu — factory-direct pricing,
+        bulk orders welcome, 100% genuine products.
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn-primary" data-page="products">
+          🎆 Browse Products
+        </button>
+        <a href="tel:7904216920" class="btn-secondary">
+          📞 Call Us Now
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-icon">🏭</span> Factory Direct</div>
+        <div class="trust-item"><span class="trust-icon">💰</span> Wholesale Pricing</div>
+        <div class="trust-item"><span class="trust-icon">✅</span> 100% Genuine</div>
+        <div class="trust-item"><span class="trust-icon">📦</span> Bulk Orders</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Products</span></div>
+    <div class="stat-item"><span class="stat-num">15+</span><span class="stat-label">Categories</span></div>
+    <div class="stat-item"><span class="stat-num">₹10K</span><span class="stat-label">Min Order</span></div>
+    <div class="stat-item"><span class="stat-num">25+</span><span class="stat-label">Years in Business</span></div>
+    <div class="stat-item"><span class="stat-num">PAN</span><span class="stat-label">India Delivery</span></div>
+  </div>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar" style="margin-top:48px;">
+    <div class="trust-pill"><span class="icon">🎖️</span> 100% Genuine Sivakasi Crackers</div>
+    <div class="trust-pill"><span class="icon">📦</span> Bulk Orders Accepted</div>
+    <div class="trust-pill"><span class="icon">🏭</span> Direct Manufacturer Pricing</div>
+    <div class="trust-pill"><span class="icon">🚀</span> PAN India Shipping</div>
+    <div class="trust-pill"><span class="icon">🔒</span> Secure UPI Payment</div>
+  </div>
+
+  <!-- Category Showcase -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-eyebrow">Browse by Category</span>
+      <h2 class="section-title">Everything for the Perfect Celebration</h2>
+      <p class="section-desc">From sparklers to aerial shells — we carry the complete range from Ayyan's Green Crackers</p>
+    </div>
+
+    <div class="categories-grid">
+      <div class="cat-card" onclick="setCategory('Sparklers'); showPage('products');">
+        <span class="cat-icon">✨</span>
+        <div class="cat-name">Sparklers</div>
+        <div class="cat-count">7 cm – 75 cm range</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Rockets'); showPage('products');">
+        <span class="cat-icon">🚀</span>
+        <div class="cat-name">Rockets</div>
+        <div class="cat-count">Colour, Bomb & Parachute</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Atom Bombs'); showPage('products');">
+        <span class="cat-icon">💥</span>
+        <div class="cat-name">Atom Bombs</div>
+        <div class="cat-count">Hydrogen, Shogun & more</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Gift Boxes'); showPage('products');">
+        <span class="cat-icon">🎁</span>
+        <div class="cat-name">Gift Boxes</div>
+        <div class="cat-count">24 to 40 items per box</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Chakkars'); showPage('products');">
+        <span class="cat-icon">🌀</span>
+        <div class="cat-name">Chakkars</div>
+        <div class="cat-count">Ground & Krishna Wheels</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Flower Pots'); showPage('products');">
+        <span class="cat-icon">🌸</span>
+        <div class="cat-name">Flower Pots</div>
+        <div class="cat-count">Fountains & Tri-colour</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Aerial Shells'); showPage('products');">
+        <span class="cat-icon">🎆</span>
+        <div class="cat-name">Aerial Shells</div>
+        <div class="cat-count">1¼″ – 4″ premium shells</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Celebration'); showPage('products');">
+        <span class="cat-icon">🎉</span>
+        <div class="cat-name">Celebration</div>
+        <div class="cat-count">1 JOY to 10 K</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Maroons'); showPage('products');">
+        <span class="cat-icon">🔴</span>
+        <div class="cat-name">Maroons</div>
+        <div class="cat-count">Bengali Prince & more</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Chinese Crackers'); showPage('products');">
+        <span class="cat-icon">🧨</span>
+        <div class="cat-name">Chinese Crackers</div>
+        <div class="cat-count">Bijili & Chorsa strings</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Fancy'); showPage('products');">
+        <span class="cat-icon">🦋</span>
+        <div class="cat-name">Fancy Novelties</div>
+        <div class="cat-count">Dancing Butterfly & more</div>
+      </div>
+      <div class="cat-card" onclick="setCategory('Matches'); showPage('products');">
+        <span class="cat-icon">🔥</span>
+        <div class="cat-name">Colour Matches</div>
+        <div class="cat-count">Camel, Ninja, Twyla</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Strip -->
+  <div class="contact-strip">
+    <div class="contact-text">
+      <h3>Ready to Place a Bulk Order?</h3>
+      <p>Call us directly for custom quotes and large quantity pricing.</p>
+    </div>
+    <div class="contact-cta">
+      <a href="tel:7904216920" class="phone-btn">📞 79042 16920</a>
+      <button class="btn-secondary" data-page="products">View Catalogue</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <h3>✦ Sivakasi Crackers</h3>
+      <p>India's premier wholesale fireworks supplier, sourcing directly from Ayyan's Green Crackers and top Sivakasi manufacturers since 1998.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>📞 <a href="tel:7904216920">7904216920</a></p>
+      <p>💳 UPI: <strong>9787549797@upi</strong></p>
+      <p>📍 Sivakasi, Tamil Nadu, India</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Quick Links</h4>
+      <p><button class="nav-link" data-page="home" style="color:var(--text-3);padding:4px 0;">Home</button></p>
+      <p><button class="nav-link" data-page="products" style="color:var(--text-3);padding:4px 0;">Products</button></p>
+      <p><button class="nav-link" data-page="cart" style="color:var(--text-3);padding:4px 0;">Cart &amp; Order</button></p>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    © 2025 Sivakasi Crackers. All rights reserved. | Wholesale Fireworks Direct from Sivakasi, Tamil Nadu.
+  </div>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: PRODUCTS
+════════════════════════════════════════════════════════ -->
+<div class="page" id="page-products">
+
+  <div class="products-header">
+    <div>
+      <h1>🎆 Product Catalogue</h1>
+      <p class="products-count">Direct from Ayyan's Green Crackers, Sivakasi · All prices in ₹ per unit</p>
+    </div>
+    <button class="btn-primary" data-page="cart">🛒 View Cart</button>
+  </div>
+
+  <!-- Category Filter Tabs -->
+  <div class="filter-tabs-wrap">
+    <div id="filter-tabs"><!-- rendered by JS --></div>
+  </div>
+
+  <!-- Product Grid -->
+  <div id="product-grid"><!-- rendered by JS --></div>
+
+</div><!-- /page-products -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: CART
+════════════════════════════════════════════════════════ -->
+<div class="page" id="page-cart">
+
+  <div class="cart-layout">
+    <div>
+      <div class="cart-header"><h1>🛒 Your Cart</h1></div>
+      <div id="cart-items"><!-- rendered by JS --></div>
+    </div>
+    <div id="cart-summary"><!-- rendered by JS --></div>
+  </div>
+
+</div><!-- /page-cart -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: PAYMENT
+════════════════════════════════════════════════════════ -->
+<div class="page" id="page-payment">
+  <div class="payment-layout">
+
+    <!-- Left: Form -->
+    <div>
+      <!-- Order Summary Pill -->
+      <div class="order-total-pill">
+        <span>Your Order Total</span>
+        <strong id="payment-total">₹0</strong>
+      </div>
+
+      <!-- Customer Details -->
+      <div class="payment-box" style="margin-bottom:24px;">
+        <h2>🏠 Delivery Details</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="cust-name">Full Name <span class="req">*</span></label>
+          <input type="text" id="cust-name" class="form-input" placeholder="e.g. Ramesh Kumar" autocomplete="name" />
+          <div class="form-error" id="cust-name-err"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cust-mobile">Mobile Number <span class="req">*</span></label>
+          <input type="tel" id="cust-mobile" class="form-input" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel" />
+          <div class="form-error" id="cust-mobile-err"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cust-address">Full Address <span class="req">*</span></label>
+          <textarea id="cust-address" class="form-input" placeholder="House/Door No., Street, Area, District…" rows="3" autocomplete="street-address"></textarea>
+          <div class="form-error" id="cust-address-err"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cust-state">State <span class="req">*</span></label>
+            <input type="text" id="cust-state" class="form-input" placeholder="e.g. Tamil Nadu" autocomplete="address-level1" />
+            <div class="form-error" id="cust-state-err"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-pincode">Pincode <span class="req">*</span></label>
+            <input type="text" id="cust-pincode" class="form-input" placeholder="6-digit pincode" maxlength="6" autocomplete="postal-code" />
+            <div class="form-error" id="cust-pincode-err"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Section -->
+      <div class="payment-box">
+        <h2>💳 Payment</h2>
+
+        <!-- How to pay steps -->
+        <div class="payment-steps">
+          <div class="payment-step">
+            <div class="step-num">1</div>
+            <div class="step-text">Scan the QR code or copy the UPI ID on the right</div>
+          </div>
+          <div class="payment-step">
+            <div class="step-num">2</div>
+            <div class="step-text">Pay <strong>₹10,000</strong> as token advance (or full amount if under ₹15,000)</div>
+          </div>
+          <div class="payment-step">
+            <div class="step-num">3</div>
+            <div class="step-text">Copy the <strong>UPI Transaction ID</strong> from your payment app</div>
+          </div>
+          <div class="payment-step">
+            <div class="step-num">4</div>
+            <div class="step-text">Paste the Transaction ID below and confirm your order</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="txn-id">
+            UPI Transaction ID <span class="req">*</span>
+          </label>
+          <input type="text" id="txn-id" class="form-input"
+                 placeholder="e.g. 407122089345 or T2025XXXXX"
+                 autocomplete="off" />
+          <div class="form-error" id="txn-id-err"></div>
+          <p style="font-size:0.78rem;color:var(--text-3);margin-top:6px;">
+            Find this in your UPI app → Transaction History → Copy Reference/UTR number
+          </p>
+        </div>
+
+        <button class="btn-primary btn-full pulse" id="pay-confirm-btn" style="margin-top:8px;padding:16px;">
+          ✅ Verify Payment &amp; Confirm Order
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: UPI QR -->
+    <div>
+      <div class="upi-box">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px;">Pay via UPI</h3>
+        <p style="font-size:0.8rem;color:var(--text-3);">Scan with any UPI app</p>
+
+        <div class="qr-wrap">
+          <img id="qr-image" src="" alt="UPI QR Code" loading="lazy" />
+        </div>
+
+        <p class="pay-label" style="margin-bottom:4px;">Minimum payment amount</p>
+        <span class="pay-amount-highlight" id="payment-amount">₹10,000</span>
+        <p class="pay-label">Order Total: <strong id="payment-total-2" style="color:var(--gold);font-size:0.9rem;"></strong></p>
+
+        <div class="upi-id-display" onclick="copyUpi()" title="Click to copy UPI ID">
+          💳 <span id="payment-upi">9787549797@upi</span>
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-3);">Click to copy UPI ID</p>
+
+        <div id="token-note" class="token-note" style="display:none;text-align:left;"></div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-2);">
+          <p style="font-size:0.75rem;color:var(--text-3);line-height:1.6;">
+            ✅ Accepts: GPay, PhonePe, Paytm, BHIM & all UPI apps<br/>
+            🔒 Secure payment via UPI
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button class="btn-secondary btn-full" data-page="cart">← Back to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-payment -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: CONFIRMATION
+════════════════════════════════════════════════════════ -->
+<div class="page" id="page-confirm">
+  <div class="confirm-wrap">
+    <div id="confirm-content"><!-- rendered by JS --></div>
+  </div>
+</div><!-- /page-confirm -->
+
+
+<!-- Scripts (order matters) -->
+<script src="products.js"></script>
+<script src="script.js"></script>
+<script>
+  // Copy UPI ID helper
+  function copyUpi() {
+    navigator.clipboard.writeText("9787549797@upi")
+      .then(() => {
+        const el = document.getElementById("payment-upi");
+        const parent = el.closest(".upi-id-display");
+        const orig = parent.innerHTML;
+        parent.innerHTML = "✅ Copied to clipboard!";
+        parent.style.color = "var(--success)";
+        setTimeout(() => { parent.innerHTML = orig; parent.style.color = ""; }, 2000);
+      });
+  }
+
+  // Sync second total display in payment page
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new MutationObserver(() => {
+      const t = document.getElementById("payment-total");
+      const t2 = document.getElementById("payment-total-2");
+      if (t && t2) t2.textContent = t.textContent;
+    });
+    const t = document.getElementById("payment-total");
+    if (t) observer.observe(t, { childList: true, characterData: true, subtree: true });
+  });
+
+  // Keep fab cart synced with cart changes (interval fallback)
+  setInterval(() => {
+    const count = typeof getCartCount === "function" ? getCartCount() : 0;
+    const total = typeof getCartTotal === "function" ? getCartTotal() : 0;
+    const fab = document.getElementById("fab-cart");
+    const fabTotal = document.getElementById("fab-total");
+    if (fab) fab.style.display = count > 0 ? "flex" : "none";
+    if (fabTotal) fabTotal.textContent = "₹" + total.toLocaleString("en-IN");
+  }, 500);
+</script>
+</body>
+</html>
